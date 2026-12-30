@@ -7,7 +7,7 @@ export const config = {
   tagline: 'See which signals book meetings.', // Subtitle shown next to the product name.
 
   author: '', // Your name, shown in the footer of the home page. Leave empty to show nothing.
-  repoUrl: '', // Link to the code (your GitHub repository), shown in the footer. Leave empty to show nothing.
+  repoUrl: 'https://github.com/mdouiri19-del/signal-g', // Link to the code (your GitHub repository), shown in the footer. Leave empty to show nothing.
 
   accentColor: '#D9381E', // The single accent colour: the average line and the main button.
   fontFamily: 'Schibsted Grotesk', // Typeface. To change it, also change the two font imports in src/main.tsx.
