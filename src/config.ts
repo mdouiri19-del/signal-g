@@ -51,12 +51,27 @@ export const config = {
     formatNote: 'Commas or semicolons. 1/0, true/false or yes/no. Your column names can differ: you match them on the next screen.', // Line under the list of columns.
     reading: 'Reading file…', // Shown while a file is being read.
 
-    matchTitle: 'Match columns', // Title of screen 2.
+    matchTitle: 'Match your columns to ours', // Title of screen 2.
     matchLead: 'Proposed from your headers and values. Change anything that looks wrong.', // Line under that title.
+    matchOurs: 'Signal G column', // Heading of the first column of the matching table.
+    matchYours: 'Your column', // Heading of the second column of the matching table.
+    matchSample: 'First values in your file', // Heading of the third column of the matching table.
+    optional: 'optional', // Small word next to a column that can be left out.
+    matchMissing: 'Match {names} to continue.', // Shown while a required column has no match.
+    matchNeedsDate: 'Answer the date question to continue.', // Shown while the date question is open.
+    rowsCounted: '{counted} of {total} rows will be counted.', // Summary next to the main button of screen 2.
     notInFile: 'Not in my file', // Choice in the list for an optional column.
     chooseColumn: 'Choose a column', // Empty choice in the list for a required column.
     checkTitle: 'Data check', // Title above the list of problems found in the file.
     checkClean: 'No problem found. Every row will be counted.', // Shown when the file is clean.
+    checkRows: 'Rows', // Heading above the number of rows of each problem.
+    checkMissingKey: 'No account or no signal. Excluded.', // Problem: a row without a name or a signal.
+    checkInvalid: 'A value that is not 1/0, true/false or yes/no, such as "{value}". Excluded.', // Problem: an unknown value.
+    checkEmpty: 'An empty cell in replied, meeting or won. Excluded unless you tick the box.', // Problem: an empty cell.
+    checkEmptyAccepted: 'An empty cell in replied, meeting or won. Counted as 0, as you asked.', // Same problem once the box is ticked.
+    checkInconsistent: 'Won without a meeting, or a meeting without a reply. Excluded.', // Problem: a row that contradicts itself.
+    checkBadDate: 'A date that cannot be read. Row kept, date left out.', // Problem: an unreadable date.
+    checkDuplicates: 'An account name used on several rows, such as {value}. Every row is kept.', // Problem: a repeated account.
     emptyAsZero: 'Count empty cells as 0', // Checkbox the user ticks to accept empty cells as "no".
     dateQuestion: 'Dates like {example} can be read two ways. Which one is it?', // Question when a date is ambiguous.
     dateDayFirst: 'Day first ({example})', // First answer to the date question.
@@ -67,6 +82,24 @@ export const config = {
     resultsTitle: 'Signals ranked by meeting rate', // Title of screen 3.
     demoNotice: 'Demo data is fictional.', // Shown whenever the demo data is on screen.
     averageLabel: 'Average', // Label of the vertical average line.
+    colSignal: 'Signal', // Column heading.
+    colAccounts: 'Accounts', // Column heading.
+    colReplied: 'Replied', // Column heading.
+    colMeetings: 'Meetings', // Column heading.
+    colWon: 'Won', // Column heading.
+    colRate: 'Meeting rate', // Column heading.
+    colVerdict: 'Verdict', // Column heading.
+    axisLabel: 'Dot: meeting rate. Bar: {confidence}% range.', // Legend above the chart scale.
+    figAccounts: 'Accounts contacted', // Key figure 1.
+    figReplied: 'Replied', // Key figure 2.
+    figMeetings: 'Booked a meeting', // Key figure 3.
+    figWon: 'Won', // Key figure 4.
+    figShare: '{rate} of accounts', // Line under key figures 2 and 4.
+    figAverage: '{rate} of accounts, the average line below', // Line under key figure 3.
+    figPeriod: '{from} to {to}', // Line under key figure 1 when the file has dates.
+    figSignals: '{count} in this file', // Line under key figure 1 when the file has no dates.
+    resultsRows: '{total} rows in {file}. {counted} counted, {excluded} excluded by the data check.', // Line under the chart.
+    review: 'Review the data check', // Link from the results back to screen 2.
     viewSql: 'View SQL', // Button that shows the queries.
     hideSql: 'Hide SQL', // Same button once the queries are shown.
     sqlNote: 'These two queries ran in your browser on the rows that passed the data check.', // Line above the queries.
