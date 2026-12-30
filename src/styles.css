@@ -912,80 +912,8 @@ select[aria-invalid] {
 
 /* ---------- Narrow screens ---------- */
 
-@media (max-width: 62rem) {
-  .chart-row {
-    grid-template-columns:
-      minmax(9rem, 1.2fr) 4.5rem 3.75rem 4.5rem 3rem
-      minmax(12rem, 2fr) 6.5rem 8rem;
-  }
-
-  .c-plot {
-    padding-left: 1.25rem;
-  }
-
-  .c-verdict {
-    padding-left: 1rem;
-  }
-}
-
-@media (max-width: 50rem) {
-  h1 {
-    margin-top: 2rem;
-    font-size: 1.5rem;
-  }
-
-  .import,
-  .home-notes {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .home h1 {
-    font-size: 1.625rem;
-  }
-
-  .home-demo,
-  .home-notes,
-  .home-foot {
-    margin-top: 2.75rem;
-  }
-
-  .import-spec {
-    margin-top: 0;
-  }
-
-  .drop {
-    min-height: 11rem;
-  }
-
-  .sample,
-  .sample-head {
-    display: none;
-  }
-
-  .match-table tbody th {
-    width: 50%;
-  }
-
-  .match-table th,
-  .match-table td {
-    padding-right: 1rem;
-  }
-
-  .match-table td:nth-child(2) {
-    width: 50%;
-    padding-right: 0;
-  }
-
-  .figures {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.875rem 1.5rem;
-  }
-
-  .figures > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+/* Below this width the chart no longer fits beside the counts, so each signal is stacked. */
+@media (max-width: 74rem) {
   /* Each signal becomes a small block: name and rate, verdict, plot, counts, sentence. */
   .chart-row {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -1052,6 +980,65 @@ select[aria-invalid] {
 
   .c-why {
     padding: 0.25rem 0 0 1.5rem;
+  }
+}
+
+@media (max-width: 50rem) {
+  h1 {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+  }
+
+  .import,
+  .home-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home h1 {
+    font-size: 1.625rem;
+  }
+
+  .home-demo,
+  .home-notes,
+  .home-foot {
+    margin-top: 2.75rem;
+  }
+
+  .import-spec {
+    margin-top: 0;
+  }
+
+  .drop {
+    min-height: 11rem;
+  }
+
+  .sample,
+  .sample-head {
+    display: none;
+  }
+
+  .match-table tbody th {
+    width: 50%;
+  }
+
+  .match-table th,
+  .match-table td {
+    padding-right: 1rem;
+  }
+
+  .match-table td:nth-child(2) {
+    width: 50%;
+    padding-right: 0;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem 1.5rem;
+  }
+
+  .figures > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
