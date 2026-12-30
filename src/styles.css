@@ -103,6 +103,8 @@ h1:focus {
 }
 
 .brand {
+  color: inherit;
+  text-decoration: none;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -122,6 +124,12 @@ h1:focus {
 .steps {
   display: flex;
   gap: 1.5rem;
+}
+
+a.step {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .step {
@@ -216,6 +224,13 @@ h2 {
   cursor: pointer;
 }
 
+a.button {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
 .button:hover:not(:disabled) {
   background: var(--ink);
   color: var(--paper);
@@ -281,6 +296,99 @@ select[aria-invalid] {
   margin: 0;
   accent-color: var(--ink);
   transform: translateY(2px);
+}
+
+/* ---------- Home ---------- */
+
+.home h1 {
+  max-width: 44rem;
+  font-size: 2.125rem;
+}
+
+.home-top .actions {
+  margin-top: 1.5rem;
+}
+
+.home-top .note {
+  margin-top: 0.875rem;
+}
+
+.home-demo {
+  margin-top: 3.5rem;
+}
+
+.home-demo-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.home-demo-head strong {
+  color: var(--ink);
+}
+
+.home-demo .chart {
+  margin-top: 1.25rem;
+}
+
+.home-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2.5rem 3.5rem;
+  margin-top: 4rem;
+}
+
+.home-notes h2 {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.ruled li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.ruled-number {
+  flex: none;
+  width: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ruled p {
+  color: var(--muted);
+}
+
+.ruled strong {
+  display: block;
+  color: var(--ink);
+}
+
+.home-notes .note {
+  margin-top: 0.75rem;
+}
+
+.home-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  margin-top: 4rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--ink);
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.home-foot a {
+  color: var(--ink);
+  text-underline-offset: 2px;
 }
 
 /* ---------- 1. Import ---------- */
@@ -826,8 +934,19 @@ select[aria-invalid] {
     font-size: 1.5rem;
   }
 
-  .import {
+  .import,
+  .home-notes {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home h1 {
+    font-size: 1.625rem;
+  }
+
+  .home-demo,
+  .home-notes,
+  .home-foot {
+    margin-top: 2.75rem;
   }
 
   .import-spec {

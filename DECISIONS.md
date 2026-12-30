@@ -33,3 +33,12 @@ Choices made where the brief left a detail open. Each one is the simplest option
 - **`config.ts` holds every setting and every visible sentence.** The product name reaches `index.html` through a small plugin in `vite.config.ts`; the colour and font reach the CSS as variables set in `main.tsx`. One exception: the two font imports in `main.tsx` name the font package, because an import path cannot come from a variable.
 - **No router.** Three screens, one `step` value in `App.tsx`.
 - **Three "template" points corrected after looking at screenshots:** (1) four equal key-figure boxes became one ledger line with unequal columns; (2) the chart header lost its floating legend, now part of the note under the chart; (3) uneven punctuation spacing caused by page-wide tabular figures.
+
+## Home page (added on request, after the first version)
+
+- **The app now opens on a home page**, at the user's request. This replaces the first brief ("opens directly on the tool"). The tool is one click away and has its own address, ending in `#/app`.
+- **The page shows the real chart, not a picture of it.** The demo file is parsed, checked and queried in SQL when the page loads, so the home page cannot drift from the product.
+- **No marketing sections**: no testimonials, logos, pricing or feature grid. Three ruled lists (how a verdict is decided, the three screens, what the tool will not tell you).
+- **Address with `#`** rather than a router: no dependency, and it works on any static host with no rewrite rule.
+- **Tab icon and sharing tags are generated from `config.ts`** by the plugin in `vite.config.ts`. There is no sharing image (`og:image`): it would need a hosted picture and a final address.
+- **`author` and `repoUrl` in `config.ts` are empty.** Fill them in and they appear in the footer.

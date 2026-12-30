@@ -6,6 +6,9 @@ export const config = {
   productName: 'Signal G', // Product name, shown in the header and in the browser tab.
   tagline: 'See which signals book meetings.', // Subtitle shown next to the product name.
 
+  author: '', // Your name, shown in the footer of the home page. Leave empty to show nothing.
+  repoUrl: '', // Link to the code (your GitHub repository), shown in the footer. Leave empty to show nothing.
+
   accentColor: '#D9381E', // The single accent colour: the average line and the main button.
   fontFamily: 'Schibsted Grotesk', // Typeface. To change it, also change the two font imports in src/main.tsx.
 
@@ -33,6 +36,35 @@ export const config = {
     replied: { name: 'replied', help: 'Did they reply?' }, // Our column 4.
     meeting: { name: 'meeting', help: 'Did they book a meeting?' }, // Our column 5.
     won: { name: 'won', help: 'Did they become a customer?' }, // Our column 6.
+  },
+
+  home: {
+    title: 'Find the buying signals that book meetings, and the ones you cannot judge yet.', // Title of the home page.
+    lead: 'Import your outreach results as a CSV, one row per account. Each signal gets its meeting rate, a {confidence}% range and a verdict.', // Line under that title.
+    openTool: 'Import a CSV', // Second button of the home page, and the link in the header.
+    demoTitle: 'The Results screen, on the demo file', // Title above the chart on the home page.
+    demoNote: '{accounts} accounts, {meetings} meetings.', // Small line next to that title.
+    rulesTitle: 'How a verdict is decided', // Title of the list of rules.
+    rulesNote: 'Checked in this order. The range is a {confidence}% Wilson interval on the meeting rate.', // Line under the list of rules.
+    rules: {
+      needMoreData: 'The signal has fewer than {min} accounts.', // Rule 1.
+      scale: 'Its whole range is above the average of the file.', // Rule 2.
+      stop: 'Its whole range is below the average of the file.', // Rule 3.
+      keepTesting: 'Its range still includes the average.', // Rule 4.
+    },
+    stepsTitle: 'Three screens', // Title of the list of steps.
+    steps: [
+      'Drop a CSV. Commas or semicolons, 1/0, true/false or yes/no.', // Step 1.
+      'Check the proposed columns. Rows that contradict themselves are listed, never fixed in silence.', // Step 2.
+      'Read the ranking. View SQL shows the query that produced it.', // Step 3.
+    ],
+    limitsTitle: 'What it will not tell you', // Title of the limits.
+    limits: [
+      'Why a signal works. A verdict shows an association in your file, not a cause.', // Limit 1.
+      'Anything about your prospects to anyone else. The file is read in your browser and never uploaded.', // Limit 2.
+    ],
+    footer: 'No account. No upload. No tracking.', // Footer line of the home page.
+    sourceLink: 'Source code', // Text of the link to the code in the footer.
   },
 
   texts: {

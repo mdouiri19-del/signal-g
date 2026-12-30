@@ -28,7 +28,7 @@ npm install
 npm run dev
 ```
 
-Open the address shown in the terminal, then click "Try demo data".
+Open the address shown in the terminal, then click "Try demo data". The home page shows the demo chart; the tool itself lives at the same address followed by `#/app`.
 
 ```bash
 npm test        # 25 tests
@@ -63,6 +63,10 @@ Commas or semicolons. Your column names can differ: the Match columns screen pro
 
 More detail on each small decision is in [DECISIONS.md](DECISIONS.md).
 
+## Publish
+
+The build is a static folder (`dist/`): no server, no environment variable. On Vercel, import the GitHub repository and keep the defaults (framework: Vite, build: `npm run build`, output: `dist`). Before publishing, fill in `author` and `repoUrl` in `src/config.ts` to sign the footer.
+
 ## Limits
 
 - **Association, not cause.** Accounts were not assigned to signals at random. A signal can look good because of who was targeted with it, when, or by which rep.
@@ -92,7 +96,7 @@ src/lib/dates.ts           date formats, asks when ambiguous
 src/lib/clean.ts           checks every row, keeps or reports it
 src/lib/analysis.ts        the two SQL queries
 src/lib/demo.ts            the 282 fictional accounts
-src/components/            the three screens and the chart
+src/components/            the home page, the three screens and the chart
 src/lib/signal-g.test.ts   the tests
 samples/                   two files to try the import
 ```

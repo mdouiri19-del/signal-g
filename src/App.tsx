@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { SqlJsStatic } from 'sql.js'
+import { HomeScreen } from './components/HomeScreen'
 import { ImportScreen } from './components/ImportScreen'
 import { MatchScreen } from './components/MatchScreen'
 import { ResultsScreen } from './components/ResultsScreen'
@@ -12,7 +13,7 @@ import { missingFields, suggestMapping, type Mapping } from './lib/mapping'
 import { loadSqlite } from './lib/sqlite'
 
 type Step = 'import' | 'match' | 'results'
-type Engine = { status: 'loading' } | { status: 'ready'; SQL: SqlJsStatic } | { status: 'error' }
+export type Engine = { status: 'loading' } | { status: 'ready'; SQL: SqlJsStatic } | { status: 'error' }
 
 interface Loaded {
   name: string
@@ -22,8 +23,13 @@ interface Loaded {
 
 const NO_OPTIONS: CleanOptions = { emptyAsZero: false, dateOrder: null }
 
+// The address ends with #/app when the tool is open, and with nothing on the home page.
+const TOOL_HASH = '#/app'
+const inTool = () => window.location.hash === TOOL_HASH
+
 export function App() {
   const t = config.texts
+  const [tool, setTool] = useState(inTool)
   const [step, setStep] = useState<Step>('import')
   const [engine, setEngine] = useState<Engine>({ status: 'loading' })
   const [file, setFile] = useState<Loaded | null>(null)
@@ -45,6 +51,13 @@ export function App() {
     }
   }, [])
 
+  // Follow the address bar, so the browser's back button works.
+  useEffect(() => {
+    const sync = () => setTool(inTool())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
   // On each change of screen, go back to the top and put keyboard focus on the title.
   const firstRender = useRef(true)
   useEffect(() => {
@@ -54,7 +67,7 @@ export function App() {
     }
     window.scrollTo(0, 0)
     main.current?.querySelector<HTMLElement>('h1')?.focus()
-  }, [step])
+  }, [step, tool])
 
   const cleaned = useMemo(
     () => (file && mapping ? cleanRows(file.table, mapping, options) : null),
@@ -64,9 +77,9 @@ export function App() {
   const canSeeResults = !!mapping && !!cleaned && missingFields(mapping).length === 0 && !cleaned.needsDateAnswer
 
   const analysis = useMemo(() => {
-    if (step !== 'results' || !cleaned || !canSeeResults || engine.status !== 'ready') return null
+    if (!tool || step !== 'results' || !cleaned || !canSeeResults || engine.status !== 'ready') return null
     return analyse(engine.SQL, cleaned.rows)
-  }, [step, cleaned, canSeeResults, engine])
+  }, [tool, step, cleaned, canSeeResults, engine])
 
   function open(name: string, text: string, isDemo: boolean) {
     try {
@@ -76,6 +89,7 @@ export function App() {
       setOptions(NO_OPTIONS)
       setImportError(null)
       setStep(isDemo ? 'results' : 'match')
+      window.location.hash = TOOL_HASH
     } catch (error) {
       setImportError(error instanceof CsvError ? error.message : t.errNotCsv)
     }
@@ -102,32 +116,46 @@ export function App() {
   return (
     <div className="page">
       <header className="masthead">
-        <p className="brand">
+        <a className="brand" href="#/">
           <strong>{config.productName}</strong>
           <span>{config.tagline}</span>
-        </p>
-        <nav aria-label="Steps">
-          <ol className="steps">
-            {steps.map((s, i) => (
-              <li key={s.id}>
-                <button
-                  type="button"
-                  className="step"
-                  aria-current={step === s.id ? 'step' : undefined}
-                  disabled={!s.enabled}
-                  onClick={() => setStep(s.id)}
-                >
-                  <span className="step-number">{i + 1}</span>
-                  {s.label}
-                </button>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        </a>
+        {tool ? (
+          <nav aria-label="Steps">
+            <ol className="steps">
+              {steps.map((s, i) => (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    className="step"
+                    aria-current={step === s.id ? 'step' : undefined}
+                    disabled={!s.enabled}
+                    onClick={() => setStep(s.id)}
+                  >
+                    <span className="step-number">{i + 1}</span>
+                    {s.label}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        ) : (
+          <a className="step" href={TOOL_HASH} onClick={() => setStep('import')}>
+            {config.home.openTool}
+          </a>
+        )}
       </header>
 
       <main ref={main}>
-        {step === 'import' && (
+        {!tool && (
+          <HomeScreen
+            engine={engine}
+            toolHref={TOOL_HASH}
+            onOpen={() => setStep('import')}
+            onDemo={() => open(DEMO_FILE_NAME, demoCsv(), true)}
+          />
+        )}
+        {tool && step === 'import' && (
           <ImportScreen
             reading={reading}
             error={importError}
@@ -135,7 +163,7 @@ export function App() {
             onDemo={() => open(DEMO_FILE_NAME, demoCsv(), true)}
           />
         )}
-        {step === 'match' && file && mapping && cleaned && (
+        {tool && step === 'match' && file && mapping && cleaned && (
           <MatchScreen
             table={file.table}
             fileName={file.name}
@@ -149,7 +177,7 @@ export function App() {
             onBack={() => setStep('import')}
           />
         )}
-        {step === 'results' && file && cleaned && (
+        {tool && step === 'results' && file && cleaned && (
           <ResultsScreen
             fileName={file.name}
             isDemo={file.isDemo}
