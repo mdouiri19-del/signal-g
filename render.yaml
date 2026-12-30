@@ -1,0 +1,10 @@
+# Render configuration: a free static site built from this repository.
+services:
+  - type: web
+    name: signal-g
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
