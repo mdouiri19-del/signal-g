@@ -100,7 +100,6 @@ export function MatchScreen(props: Props) {
               <tr key={field}>
                 <th scope="row">
                   <label htmlFor={id}>{config.fields[field].name}</label>
-                  {!required && <span className="optional"> {t.optional}</span>}
                   <span className="help">{config.fields[field].help}</span>
                 </th>
                 <td>

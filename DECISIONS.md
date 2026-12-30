@@ -1,0 +1,35 @@
+# Decisions
+
+Choices made where the brief left a detail open. Each one is the simplest option that respects the brief.
+
+## Data
+
+- **Rows that fail the data check are excluded and reported, never repaired.** This covers inconsistent rows (won without a meeting, meeting without a reply), rows with no account or no signal, and rows with a value that is not 1/0, true/false or yes/no. The Match columns screen lists them with their row numbers.
+- **Empty cells in replied, meeting or won: the row is excluded by default.** A checkbox, "Count empty cells as 0", lets the user accept them. Nothing becomes 0 before that.
+- **Ambiguous dates.** `2026-03-04` is always read as is. For dates like `03/04/2026` the app looks at the whole column: if one value has a first part above 12 it is day first, if one has a second part above 12 it is month first. If no value settles it, or the file contradicts itself, the app asks and blocks the Results screen until the user answers.
+- **Unreadable dates do not exclude the row**, because `contacted_at` is optional. The row is kept without its date and reported.
+- **Repeated account names are reported but kept.** The app cannot know which row is the right one.
+- **Dates are only used to show the contact period** in the key figures. No date filter was requested.
+- **Delimiters: comma or semicolon only**, as specified. Tabs are not detected.
+- **Column matching** first compares header names with a short list of common words, then, for `account` and `signal` only, looks at the values (account names are almost all different, signal names repeat). A required column with no confident match is left empty for the user to choose.
+
+## Results
+
+- **"Account count always visible"** is read as: no rate is shown without its number of accounts. Each signal shows accounts, replies, meetings and wins, and its sentence starts with "18 of 52 accounts".
+- **Signals are ranked by meeting rate, highest first**, whatever the verdict. A signal with under 20 accounts can therefore rank high; its range is drawn dotted with a hollow dot so it does not read as a strong result.
+- **The Wilson interval is computed in SQL**, not in JavaScript, so that "View SQL" shows the whole calculation. A second TypeScript version exists only so the tests can compare the two.
+- **Bounds at 0 and 1 are exact in SQL** (`CASE WHEN meetings = 0 THEN 0.0`), to avoid values like 0.000000001 from rounding.
+- **z comes from the confidence level in `config.ts`** (0.95 gives 1.959964) and is written as a number in the query.
+- **"Try demo data" opens Results directly.** The demo is generated as CSV text and goes through the same parsing, matching and checks as a real file; Match columns stays reachable from the header.
+- **Demo rows are shuffled with a fixed seed**, so the file is identical on every load. Company names are invented from made-up word parts.
+
+## Design and code
+
+- **The font is installed from npm (`@fontsource/schibsted-grotesk`)**, weights 400 and 600, and served with the app. No request to Google Fonts, so the "data stays in the browser" claim also holds for the network tab.
+- **The SQL block uses the system monospace font.** It is code, and its alignment needs fixed-width characters. Everything else is Schibsted Grotesk.
+- **Tabular figures are applied only where numbers are stacked in columns.** Applied to the whole page, they widened every full stop and comma in sentences.
+- **Verdicts are plain text.** "Scale" and "Stop" are semi-bold, the two undecided verdicts are regular grey. No colour, no pill.
+- **Errors use the near-black ink and a thick left rule**, not red, because the vermillion accent is reserved for the average and the main action.
+- **`config.ts` holds every setting and every visible sentence.** The product name reaches `index.html` through a small plugin in `vite.config.ts`; the colour and font reach the CSS as variables set in `main.tsx`. One exception: the two font imports in `main.tsx` name the font package, because an import path cannot come from a variable.
+- **No router.** Three screens, one `step` value in `App.tsx`.
+- **Three "template" points corrected after looking at screenshots:** (1) four equal key-figure boxes became one ledger line with unequal columns; (2) the chart header lost its floating legend, now part of the note under the chart; (3) uneven punctuation spacing caused by page-wide tabular figures.

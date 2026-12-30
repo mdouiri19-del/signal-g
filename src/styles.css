@@ -31,7 +31,6 @@ body {
   font-size: 0.9375rem;
   font-weight: var(--regular);
   line-height: 1.45;
-  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -70,8 +69,19 @@ input {
   outline-offset: 2px;
 }
 
-h1:focus-visible {
-  outline-offset: 6px;
+/* Titles receive focus when the screen changes, for screen readers. They are not controls, so no ring. */
+h1:focus {
+  outline: none;
+}
+
+/* Tabular figures only where numbers are stacked in a column. */
+.step-number,
+.check-count,
+.figures dd:not(.figure-note),
+.c-counts,
+.c-rate strong,
+.tick {
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Page frame ---------- */
@@ -382,12 +392,6 @@ select[aria-invalid] {
   width: 30%;
 }
 
-.optional {
-  color: var(--muted);
-  font-size: 0.8125rem;
-  font-weight: var(--regular);
-}
-
 .help {
   display: block;
   color: var(--muted);
@@ -479,41 +483,41 @@ select[aria-invalid] {
 }
 
 .figures {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem 3.5rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 0 0.875rem;
   border-top: 1px solid var(--ink);
   border-bottom: 1px solid var(--rule);
 }
 
 .figures > div {
-  padding: 0.75rem 1.25rem 0.875rem;
-  border-left: 1px solid var(--rule);
-}
-
-.figures > div:first-child {
-  padding-left: 0;
-  border-left: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  justify-content: start;
+  align-content: start;
+  gap: 0 0.625rem;
 }
 
 .figures dt {
+  grid-column: 1 / -1;
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
 .figures dd {
-  font-size: 2.25rem;
+  font-size: 1.625rem;
   font-weight: var(--strong);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .figures .figure-note {
-  margin-top: 0.125rem;
   color: var(--muted);
   font-size: 0.8125rem;
   font-weight: var(--regular);
-  line-height: 1.45;
   letter-spacing: 0;
 }
 
@@ -521,6 +525,7 @@ select[aria-invalid] {
   padding-left: 0.5rem;
   border-left: 2px solid var(--accent);
   color: var(--ink);
+  line-height: 1.2;
 }
 
 /* The chart. Every row uses the same grid, so the scale lines up from top to bottom. */
@@ -532,8 +537,8 @@ select[aria-invalid] {
 .chart-row {
   display: grid;
   grid-template-columns:
-    minmax(10rem, 1.3fr) 4.75rem 4.25rem 4.75rem 3.5rem
-    minmax(15rem, 2.7fr) 7rem 8rem;
+    minmax(12rem, 1.5fr) 4.5rem 4rem 4.5rem 3.25rem
+    minmax(15rem, 2.9fr) 6.75rem 8.5rem;
   grid-template-areas:
     'name acc rep meet won plot rate verdict'
     'why  why why why  why plot rate verdict';
@@ -622,7 +627,7 @@ select[aria-invalid] {
 }
 
 .chart-head .track {
-  min-height: 4rem;
+  min-height: 3.25rem;
 }
 
 .gridline,
@@ -642,19 +647,12 @@ select[aria-invalid] {
 }
 
 .chart-head .average-line {
-  top: 1.375rem;
-}
-
-.axis-title {
-  position: absolute;
-  top: 0;
-  left: 0;
-  white-space: nowrap;
+  top: 0.125rem;
 }
 
 .average-label {
   position: absolute;
-  top: 1.25rem;
+  top: 0;
   padding-left: 0.4375rem;
   color: var(--accent);
   font-weight: var(--strong);
@@ -752,8 +750,9 @@ select[aria-invalid] {
 
 .c-verdict {
   grid-area: verdict;
-  padding: 0.875rem 0 0 1.5rem;
+  padding: 0.875rem 0 0 1.25rem;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .chart-head .c-rate,
@@ -809,7 +808,7 @@ select[aria-invalid] {
   .chart-row {
     grid-template-columns:
       minmax(9rem, 1.2fr) 4.5rem 3.75rem 4.5rem 3rem
-      minmax(12rem, 2fr) 6.5rem 7rem;
+      minmax(12rem, 2fr) 6.5rem 8rem;
   }
 
   .c-plot {
@@ -859,20 +858,13 @@ select[aria-invalid] {
   }
 
   .figures {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.875rem 1.5rem;
   }
 
-  .figures > div:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .figures > div:nth-child(n + 3) {
-    border-top: 1px solid var(--rule);
-  }
-
-  .figures dd {
-    font-size: 1.875rem;
+  .figures > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* Each signal becomes a small block: name and rate, verdict, plot, counts, sentence. */
@@ -880,7 +872,7 @@ select[aria-invalid] {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       'name    rate'
-      'verdict verdict'
+      'verdict rate'
       'plot    plot'
       'counts  counts'
       'why     why';

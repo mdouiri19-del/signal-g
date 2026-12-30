@@ -27,7 +27,6 @@ export function SignalChart({ analysis }: { analysis: Analysis }) {
   const average = analysis.overallRate
   const { top, ticks } = scale(Math.max(average, ...analysis.signals.map((s) => s.high)))
   const at = (value: number) => `${(value / top) * 100}%`
-  const confidence = Math.round(config.confidenceLevel * 100)
 
   return (
     <section className="chart" aria-label={t.resultsTitle}>
@@ -41,7 +40,6 @@ export function SignalChart({ analysis }: { analysis: Analysis }) {
         </span>
         <div className="c-plot">
           <div className="track">
-            <span className="axis-title">{fill(t.axisLabel, { confidence })}</span>
             <span className="average-label" data-flip={average / top > 0.6 || undefined} style={{ left: at(average) }}>
               {t.averageLabel} {pct(average)}
             </span>

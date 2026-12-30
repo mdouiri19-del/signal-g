@@ -228,7 +228,7 @@ describe('invalid files', () => {
 
   it('explains what is wrong with a file that is not a table', () => {
     const text = message(readFileSync('samples/invalid.csv', 'utf8'))
-    expect(text).toContain('Only 1 column(s) found')
+    expect(text).toContain('Only 1 column found')
     expect(text).toContain('account, signal, replied, meeting, won')
   })
 

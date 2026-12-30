@@ -56,7 +56,6 @@ export const config = {
     matchOurs: 'Signal G column', // Heading of the first column of the matching table.
     matchYours: 'Your column', // Heading of the second column of the matching table.
     matchSample: 'First values in your file', // Heading of the third column of the matching table.
-    optional: 'optional', // Small word next to a column that can be left out.
     matchMissing: 'Match {names} to continue.', // Shown while a required column has no match.
     matchNeedsDate: 'Answer the date question to continue.', // Shown while the date question is open.
     rowsCounted: '{counted} of {total} rows will be counted.', // Summary next to the main button of screen 2.
@@ -89,13 +88,12 @@ export const config = {
     colWon: 'Won', // Column heading.
     colRate: 'Meeting rate', // Column heading.
     colVerdict: 'Verdict', // Column heading.
-    axisLabel: 'Dot: meeting rate. Bar: {confidence}% range.', // Legend above the chart scale.
     figAccounts: 'Accounts contacted', // Key figure 1.
     figReplied: 'Replied', // Key figure 2.
     figMeetings: 'Booked a meeting', // Key figure 3.
     figWon: 'Won', // Key figure 4.
     figShare: '{rate} of accounts', // Line under key figures 2 and 4.
-    figAverage: '{rate} of accounts, the average line below', // Line under key figure 3.
+    figAverage: '{rate} of accounts, the average', // Line under key figure 3.
     figPeriod: '{from} to {to}', // Line under key figure 1 when the file has dates.
     figSignals: '{count} in this file', // Line under key figure 1 when the file has no dates.
     resultsRows: '{total} rows in {file}. {counted} counted, {excluded} excluded by the data check.', // Line under the chart.
@@ -103,14 +101,14 @@ export const config = {
     viewSql: 'View SQL', // Button that shows the queries.
     hideSql: 'Hide SQL', // Same button once the queries are shown.
     sqlNote: 'These two queries ran in your browser on the rows that passed the data check.', // Line above the queries.
-    methodNote: 'Each range is a {confidence}% Wilson interval on the meeting rate. A verdict compares that range with the average of this file. It shows an association, not proof that the signal produced the meetings.', // Method note under the chart.
+    methodNote: 'The dot is the meeting rate of a signal. The bar is its range: a {confidence}% Wilson interval, wider when there are fewer accounts. A verdict compares that range with the average of this file. It shows an association, not proof that the signal produced the meetings.', // Method note under the chart.
 
     loadingEngine: 'Loading the SQL engine…', // Shown while sql.js starts.
     errEngine: 'The SQL engine did not load. Reload the page to try again.', // Error if sql.js fails.
     errNotCsv: 'This file is not a CSV. Export your sheet as .csv and try again.', // Error for images, PDFs, Excel files.
     errEmpty: 'This file is empty.', // Error for a file with no content.
     errNoRows: 'This file has a header row but no data under it.', // Error for a file with headers only.
-    errTooFewColumns: 'Only {found} column(s) found. The file needs at least {needed}: {names}. Check that it uses commas or semicolons.', // Error when columns are missing.
+    errTooFewColumns: 'Only {found} found. The file needs at least {needed}: {names}. Check that it uses commas or semicolons.', // Error when columns are missing.
     errQuotes: 'Row {row} has a quote mark that never closes. Fix that row and try again.', // Error for a broken CSV.
     errNoUsableRows: 'No row passed the data check, so there is nothing to rank.', // Error when every row is excluded.
   },

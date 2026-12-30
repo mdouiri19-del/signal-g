@@ -1,7 +1,7 @@
 // Step 1: turn the text of a file into a table (headers + rows of cells).
 import Papa from 'papaparse'
 import { config } from '../config'
-import { fill } from './format'
+import { fill, plural } from './format'
 
 /** An error we can show to the user as is. */
 export class CsvError extends Error {}
@@ -37,7 +37,7 @@ export function parseCsv(input: string): CsvTable {
   const headers = first.map((h, i) => (h ?? '').trim() || `Column ${i + 1}`)
   if (headers.length < REQUIRED.length) {
     throw new CsvError(
-      fill(t.errTooFewColumns, { found: headers.length, needed: REQUIRED.length, names: REQUIRED.join(', ') }),
+      fill(t.errTooFewColumns, { found: plural(headers.length, 'column'), needed: REQUIRED.length, names: REQUIRED.join(', ') }),
     )
   }
   if (rest.length === 0) throw new CsvError(t.errNoRows)
