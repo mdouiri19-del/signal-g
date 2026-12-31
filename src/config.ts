@@ -31,7 +31,7 @@ export const config = {
 
   fields: {
     account: { name: 'account', help: 'Company name. One row per company.' }, // Our column 1.
-    signal: { name: 'signal', help: 'Why you contacted them.' }, // Our column 2.
+    signal: { name: 'signal', help: 'Why you contacted them' }, // Our column 2.
     contacted_at: { name: 'contacted_at', help: 'Date of first contact. Optional.' }, // Our column 3.
     replied: { name: 'replied', help: 'Did they reply?' }, // Our column 4.
     meeting: { name: 'meeting', help: 'Did they book a meeting?' }, // Our column 5.
@@ -39,15 +39,15 @@ export const config = {
   },
 
   home: {
-    title: 'Know which buying signals to scale, and which to stop.', // Title of the home page.
+    title: 'Know which buying signals to scale, and which to stop', // Title of the home page.
     lead: 'Import your outreach results as a CSV. Each signal gets its meeting rate, a {confidence}% range and a verdict.', // Line under that title.
     openTool: 'Import a CSV', // Second button of the home page, and the link in the header.
     demoTitle: 'Results on the demo file', // Title above the chart on the home page.
     demoNote: '{accounts} accounts, {meetings} meetings.', // Small line next to that title.
     steps: [
-      'Drop a CSV of your outreach results.', // Step 1.
-      'Check the columns we matched for you.', // Step 2.
-      'Read the ranking and the verdicts.', // Step 3.
+      'Drop a CSV of your outreach results', // Step 1.
+      'Check the columns we matched for you', // Step 2.
+      'Read the ranking and the verdicts', // Step 3.
     ],
     stackTitle: 'Built with', // Label in front of the logos of the tools used.
     footer: 'No account. No upload. No tracking.', // Footer line of the home page.

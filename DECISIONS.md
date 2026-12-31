@@ -44,3 +44,30 @@ Choices made where the brief left a detail open. Each one is the simplest option
 - **Address with `#`** rather than a router: no dependency, and it works on any static host with no rewrite rule.
 - **Tab icon and sharing tags are generated from `config.ts`** by the plugin in `vite.config.ts`. There is no sharing image (`og:image`): it would need a hosted picture and a final address.
 - **`author` and `repoUrl` in `config.ts` are empty.** Fill them in and they appear in the footer.
+
+## Polish pass with unslop
+
+At the user's request, the interface was reviewed with [unslop](https://github.com/heydamir/unslop), a design-review skill by Damir Sokolovsky (@heydamir), licensed CC BY 4.0. Only its method was used; none of its files are in this repository.
+
+**Audit result: light.** No gradients, glows, emoji, pills, uppercase labels, hype words or looping motion. Per the skill, that means polish only: keep the palette, type and layout.
+
+**Direction**
+- Product: ranks a B2B team's buying signals by meeting rate and says which have enough data to act on.
+- Character: exact, dense, plain-spoken.
+- World: a printed results sheet. Paper, ink, ruled lines, one red editor's mark.
+- Moment: the chart of dots and ranges.
+- Signature: the vermillion average line, also used as the tab icon.
+
+**Fixed**
+- Spacing: 35 margins, paddings and gaps moved onto a 4px grid (10px, 14px, 15px, 18px and similar are gone).
+- Copy: no full stop at the end of the home title, the three steps and one column description.
+- Type: negative letter spacing removed from the product name (small text).
+- Motion: buttons and links now change colour over 140ms on one easing curve, with a slight press. Switched off for people who ask for reduced motion.
+- Home hero: larger title (44px, 32px on phones), 18px subhead, 44px buttons, more space above the title.
+
+**Kept on purpose, although the skill suggests otherwise**
+- Near-square corners (2px), not 8 to 10px. The first brief asks for them and they belong to the printed-sheet world.
+- Pure white and neutral grey, no warm tint. The first brief asks for a white background.
+- Weights 400 and 600, not 400 and 500. The first brief sets two weights.
+- The full stop in the subtitle and in "Demo data is fictional." Both sentences are quoted from the first brief.
+- No generated hero image. The hero shows the real chart, which is what the skill recommends first.
