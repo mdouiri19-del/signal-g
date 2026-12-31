@@ -19,6 +19,7 @@ function htmlFromConfig(): Plugin {
         .replaceAll('%PRODUCT_NAME%', config.productName)
         .replaceAll('%TAGLINE%', config.tagline)
         .replaceAll('%DESCRIPTION%', description)
+        .replaceAll('%SHARE_IMAGE%', `${config.siteUrl}/share.jpg`)
         .replaceAll('%ICON%', `data:image/svg+xml,${encodeURIComponent(icon)}`)
     },
   }

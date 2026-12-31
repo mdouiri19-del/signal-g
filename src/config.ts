@@ -7,6 +7,7 @@ export const config = {
   tagline: 'See which signals book meetings.', // Subtitle shown next to the product name.
 
   author: '', // Your name, shown in the footer of the home page. Leave empty to show nothing.
+  siteUrl: 'https://signal-g.onrender.com', // Public address of the site. Used for the picture shown when the link is shared.
   repoUrl: 'https://github.com/mdouiri19-del/signal-g', // Link to the code (your GitHub repository), shown in the footer. Leave empty to show nothing.
 
   accentColor: '#D9381E', // The single accent colour: the average line and the main button.
@@ -42,16 +43,12 @@ export const config = {
     title: 'Know which buying signals to scale, and which to stop', // Title of the home page.
     lead: 'Import your outreach results as a CSV. Each signal gets its meeting rate, a {confidence}% range and a verdict.', // Line under that title.
     openTool: 'Import a CSV', // Second button of the home page, and the link in the header.
-    demoTitle: 'Results on the demo file', // Title above the chart on the home page.
-    demoNote: '{accounts} accounts, {meetings} meetings.', // Small line next to that title.
-    steps: [
-      'Drop a CSV of your outreach results', // Step 1.
-      'Check the columns we matched for you', // Step 2.
-      'Read the ranking and the verdicts', // Step 3.
-    ],
+    tourLabel: 'A preview of the three screens, on the demo file', // Read by screen readers for the animated preview.
+    replay: 'Replay', // Small button that plays the preview again.
     stackTitle: 'Built with', // Label in front of the logos of the tools used.
+    hostTitle: 'Hosted on', // Label in front of the logo of the host.
+    codeTitle: 'Code on', // Label in front of the logo of the code platform.
     footer: 'No account. No upload. No tracking.', // Footer line of the home page.
-    sourceLink: 'Source code', // Text of the link to the code in the footer.
   },
 
   texts: {

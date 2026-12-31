@@ -1,15 +1,9 @@
-// The home page. Its chart is not a picture: it is the real Results chart, computed from the demo file.
-import { useMemo } from 'react'
-import { siGithub, siReact, siSqlite, siTypescript, siVite, type SimpleIcon } from 'simple-icons'
+// The home page: a title, two buttons, a live preview of the product, and the tools it is built with.
+import { siGithub, siReact, siRender, siSqlite, siTypescript, siVite, type SimpleIcon } from 'simple-icons'
 import type { Engine } from '../App'
 import { config } from '../config'
-import { analyse } from '../lib/analysis'
-import { cleanRows } from '../lib/clean'
-import { parseCsv } from '../lib/csv'
-import { demoCsv } from '../lib/demo'
 import { fill } from '../lib/format'
-import { suggestMapping } from '../lib/mapping'
-import { SignalChart } from './SignalChart'
+import { Tour } from './Tour'
 
 interface Props {
   engine: Engine
@@ -34,13 +28,6 @@ export function HomeScreen({ engine, toolHref, onOpen, onDemo }: Props) {
   const t = config.texts
   const confidence = Math.round(config.confidenceLevel * 100)
 
-  const demo = useMemo(() => {
-    if (engine.status !== 'ready') return null
-    const table = parseCsv(demoCsv())
-    const cleaned = cleanRows(table, suggestMapping(table), { emptyAsZero: false, dateOrder: null })
-    return analyse(engine.SQL, cleaned.rows)
-  }, [engine])
-
   return (
     <div className="home">
       <section className="home-top">
@@ -57,41 +44,20 @@ export function HomeScreen({ engine, toolHref, onOpen, onDemo }: Props) {
         <p className="note">{t.privacyNote}</p>
       </section>
 
-      <section className="home-demo" aria-labelledby="demo-title">
-        <div className="home-demo-head">
-          <h2 id="demo-title">{h.demoTitle}</h2>
-          <p className="note">
-            {demo && fill(h.demoNote, { accounts: demo.totals.accounts, meetings: demo.totals.meetings })}{' '}
-            <strong>{t.demoNotice}</strong>
-          </p>
-        </div>
-        {demo && <SignalChart analysis={demo} compact />}
-        {engine.status === 'loading' && (
-          <p className="status" role="status">
-            {t.loadingEngine}
-          </p>
-        )}
-        {engine.status === 'error' && (
-          <p className="error" role="alert">
-            {t.errEngine}
-          </p>
-        )}
-      </section>
+      {engine.status === 'ready' && <Tour SQL={engine.SQL} />}
+      {engine.status === 'loading' && (
+        <p className="status" role="status">
+          {t.loadingEngine}
+        </p>
+      )}
+      {engine.status === 'error' && (
+        <p className="error" role="alert">
+          {t.errEngine}
+        </p>
+      )}
 
-      <ol className="home-steps">
-        {[t.stepImport, t.stepMatch, t.stepResults].map((name, i) => (
-          <li key={name}>
-            <span className="home-step-number">{i + 1}</span>
-            <p>
-              <strong>{name}</strong>
-              {h.steps[i]}
-            </p>
-          </li>
-        ))}
-      </ol>
-
-      <footer className="home-foot">
-        <div className="stack">
+      <div className="band">
+        <div className="band-group">
           <span>{h.stackTitle}</span>
           <ul>
             {STACK.map((icon) => (
@@ -102,16 +68,29 @@ export function HomeScreen({ engine, toolHref, onOpen, onDemo }: Props) {
             ))}
           </ul>
         </div>
-        <p className="home-sign">
-          <span>{h.footer}</span>
-          {config.author && <span>{config.author}</span>}
-          {config.repoUrl && (
+        <div className="band-group">
+          <span>{h.hostTitle}</span>
+          <ul>
+            <li>
+              <Logo icon={siRender} />
+              {siRender.title}
+            </li>
+          </ul>
+        </div>
+        {config.repoUrl && (
+          <div className="band-group">
+            <span>{h.codeTitle}</span>
             <a href={config.repoUrl}>
               <Logo icon={siGithub} />
-              {h.sourceLink}
+              {siGithub.title}
             </a>
-          )}
-        </p>
+          </div>
+        )}
+      </div>
+
+      <footer className="home-foot">
+        <p>{h.footer}</p>
+        {config.author && <p>{config.author}</p>}
       </footer>
     </div>
   )
