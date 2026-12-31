@@ -73,3 +73,22 @@ At the user's request, the interface was reviewed with [unslop](https://github.c
 - Weights 400 and 600, not 400 and 500. The first brief sets two weights.
 - The full stop in the subtitle and in "Demo data is fictional." Both sentences are quoted from the first brief.
 - No generated hero image. The hero shows the real chart, which is what the skill recommends first.
+
+## Review with impeccable
+
+At the user's request, the interface was checked against [impeccable](https://github.com/pbakaus/impeccable), a design skill by Paul Bakaus, licensed Apache 2.0. Its written rules (the "craft floor", `audit` and `polish` guides) were applied by hand. Its scripts were not run and none of its files are in this repository.
+
+**Fixed**
+- Touch targets: step tabs, header link, buttons, "Replay", "Review the data check" and the GitHub link are now at least 44px tall (they were 19 to 41px).
+- The preview no longer cuts a screen in the middle of a row: the frame grows to show each screen whole.
+- Titles break into balanced lines; paragraphs avoid a last line of one word.
+- Selected text, the typing cursor and scrollbars use the page's ink instead of the browser's blue.
+- The error message has a full border instead of a bar down one side.
+
+**Checked, nothing to change**
+- Contrast (grey text on white is 5.9:1), line length, letter spacing, one motion moment (the chart drawing itself), reduced-motion fallback, no horizontal scroll at 390px.
+
+**Kept on purpose, although the rules warn against them**
+- The row of key figures (big number, small label). The first brief asks for key figures.
+- The numbers 1, 2, 3 in the step tabs. They are a real sequence.
+- Monospace for the SQL only: it is code.

@@ -66,6 +66,30 @@ input {
   color: inherit;
 }
 
+/* Selected text, the typing cursor and scrollbars use the page's ink instead of the browser's blue. */
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+html {
+  caret-color: var(--ink);
+  accent-color: var(--ink);
+  scrollbar-color: var(--muted) transparent;
+}
+
+/* Titles break into lines of similar length; paragraphs avoid a last line of one word. */
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
@@ -111,6 +135,8 @@ h1:focus {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 0.75rem;
+  min-height: 2.75rem;
+  align-content: flex-end;
   padding-bottom: 1rem;
 }
 
@@ -136,6 +162,8 @@ a.step {
 .step {
   display: inline-flex;
   gap: 0.4rem;
+  align-items: flex-end;
+  min-height: 2.75rem;
   padding: 0 0 0.875rem;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -202,8 +230,8 @@ h2 {
 .error {
   max-width: 38rem;
   margin-top: 1rem;
-  padding: 0.75rem 0 0.75rem 1rem;
-  border-left: 3px solid var(--ink);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ink);
   font-weight: var(--strong);
 }
 
@@ -216,7 +244,7 @@ h2 {
 }
 
 .button {
-  min-height: 2.5rem;
+  min-height: 2.75rem;
   padding: 0 1rem;
   border: 1px solid var(--ink);
   border-radius: 2px;
@@ -278,6 +306,7 @@ a.button {
 }
 
 .link {
+  min-height: 2.75rem;
   padding: 0;
   border: 0;
   background: none;
@@ -390,8 +419,8 @@ select[aria-invalid] {
 .tour-meta {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0 1rem;
-  padding-bottom: 0.75rem;
   color: var(--muted);
   font-size: 0.8125rem;
 }
@@ -401,9 +430,8 @@ select[aria-invalid] {
 }
 
 .tour-view {
-  height: 46rem;
-  padding: 0 1.5rem;
-  overflow: hidden;
+  min-height: 46rem;
+  padding: 0 1.5rem 1.5rem;
 }
 
 .tour-screen {
@@ -454,6 +482,7 @@ select[aria-invalid] {
 }
 
 .band-group a {
+  min-height: 2.75rem;
   color: inherit;
   text-decoration: none;
 }
@@ -1193,7 +1222,7 @@ select[aria-invalid] {
   }
 
   .tour-view {
-    height: 36rem;
+    min-height: 36rem;
   }
 
   .import-spec {
