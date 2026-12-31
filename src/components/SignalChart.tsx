@@ -22,14 +22,15 @@ function explain(s: SignalResult, average: number): string {
   })
 }
 
-export function SignalChart({ analysis }: { analysis: Analysis }) {
+/** `compact` shows the short version used on the home page: no sentence, fewer counts. */
+export function SignalChart({ analysis, compact = false }: { analysis: Analysis; compact?: boolean }) {
   const t = config.texts
   const average = analysis.overallRate
   const { top, ticks } = scale(Math.max(average, ...analysis.signals.map((s) => s.high)))
   const at = (value: number) => `${(value / top) * 100}%`
 
   return (
-    <section className="chart" aria-label={t.resultsTitle}>
+    <section className="chart" data-compact={compact || undefined} aria-label={t.resultsTitle}>
       <div className="chart-row chart-head" aria-hidden="true">
         <span className="c-name">{t.colSignal}</span>
         <span className="c-counts">
@@ -103,7 +104,7 @@ export function SignalChart({ analysis }: { analysis: Analysis }) {
               </span>
             </p>
             <p className="c-verdict">{config.verdicts[s.verdict]}</p>
-            <p className="c-why">{explain(s, average)}</p>
+            {!compact && <p className="c-why">{explain(s, average)}</p>}
           </li>
         ))}
       </ol>

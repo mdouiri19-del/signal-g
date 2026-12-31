@@ -1,7 +1,8 @@
 // The home page. Its chart is not a picture: it is the real Results chart, computed from the demo file.
 import { useMemo } from 'react'
+import { siGithub, siReact, siSqlite, siTypescript, siVite, type SimpleIcon } from 'simple-icons'
 import type { Engine } from '../App'
-import { config, type VerdictKey } from '../config'
+import { config } from '../config'
 import { analyse } from '../lib/analysis'
 import { cleanRows } from '../lib/clean'
 import { parseCsv } from '../lib/csv'
@@ -17,8 +18,16 @@ interface Props {
   onDemo: () => void
 }
 
-// The order in which the rules are checked.
-const RULE_ORDER: VerdictKey[] = ['needMoreData', 'scale', 'stop', 'keepTesting']
+// The tools this app is really built with. Their official logos come from the simple-icons package.
+const STACK: SimpleIcon[] = [siReact, siTypescript, siVite, siSqlite]
+
+function Logo({ icon }: { icon: SimpleIcon }) {
+  return (
+    <svg className="logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={icon.path} />
+    </svg>
+  )
+}
 
 export function HomeScreen({ engine, toolHref, onOpen, onDemo }: Props) {
   const h = config.home
@@ -56,7 +65,7 @@ export function HomeScreen({ engine, toolHref, onOpen, onDemo }: Props) {
             <strong>{t.demoNotice}</strong>
           </p>
         </div>
-        {demo && <SignalChart analysis={demo} />}
+        {demo && <SignalChart analysis={demo} compact />}
         {engine.status === 'loading' && (
           <p className="status" role="status">
             {t.loadingEngine}
@@ -69,56 +78,39 @@ export function HomeScreen({ engine, toolHref, onOpen, onDemo }: Props) {
         )}
       </section>
 
-      <div className="home-notes">
-        <section aria-labelledby="rules-title">
-          <h2 id="rules-title">{h.rulesTitle}</h2>
-          <ol className="ruled">
-            {RULE_ORDER.map((key, i) => (
-              <li key={key}>
-                <span className="ruled-number">{i + 1}</span>
-                <p>
-                  <strong>{config.verdicts[key]}</strong>
-                  {fill(h.rules[key], { min: config.minAccounts })}
-                </p>
-              </li>
-            ))}
-          </ol>
-          <p className="note">{fill(h.rulesNote, { confidence })}</p>
-        </section>
+      <ol className="home-steps">
+        {[t.stepImport, t.stepMatch, t.stepResults].map((name, i) => (
+          <li key={name}>
+            <span className="home-step-number">{i + 1}</span>
+            <p>
+              <strong>{name}</strong>
+              {h.steps[i]}
+            </p>
+          </li>
+        ))}
+      </ol>
 
-        <section aria-labelledby="steps-title">
-          <h2 id="steps-title">{h.stepsTitle}</h2>
-          <ol className="ruled">
-            {[t.stepImport, t.stepMatch, t.stepResults].map((name, i) => (
-              <li key={name}>
-                <span className="ruled-number">{i + 1}</span>
-                <p>
-                  <strong>{name}</strong>
-                  {h.steps[i]}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section aria-labelledby="limits-title">
-          <h2 id="limits-title">{h.limitsTitle}</h2>
-          <ul className="ruled">
-            {h.limits.map((limit) => (
-              <li key={limit}>
-                <p>{limit}</p>
+      <footer className="home-foot">
+        <div className="stack">
+          <span>{h.stackTitle}</span>
+          <ul>
+            {STACK.map((icon) => (
+              <li key={icon.slug}>
+                <Logo icon={icon} />
+                {icon.title}
               </li>
             ))}
           </ul>
-        </section>
-      </div>
-
-      <footer className="home-foot">
-        <p>{h.footer}</p>
-        <p>
-          {config.author}
-          {config.author && config.repoUrl && ' · '}
-          {config.repoUrl && <a href={config.repoUrl}>{h.sourceLink}</a>}
+        </div>
+        <p className="home-sign">
+          <span>{h.footer}</span>
+          {config.author && <span>{config.author}</span>}
+          {config.repoUrl && (
+            <a href={config.repoUrl}>
+              <Logo icon={siGithub} />
+              {h.sourceLink}
+            </a>
+          )}
         </p>
       </footer>
     </div>

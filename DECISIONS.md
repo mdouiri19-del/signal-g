@@ -38,7 +38,9 @@ Choices made where the brief left a detail open. Each one is the simplest option
 
 - **The app now opens on a home page**, at the user's request. This replaces the first brief ("opens directly on the tool"). The tool is one click away and has its own address, ending in `#/app`.
 - **The page shows the real chart, not a picture of it.** The demo file is parsed, checked and queried in SQL when the page loads, so the home page cannot drift from the product.
-- **No marketing sections**: no testimonials, logos, pricing or feature grid. Three ruled lists (how a verdict is decided, the three screens, what the tool will not tell you).
+- **Short page**: title, two buttons, a compact version of the chart (no sentences, fewer counts), three one-line steps, footer. The verdict rules and the limits stay in the tool and in the README.
+- **Real logos, only for what is true.** The footer shows the official marks of the tools the app is built with (React, TypeScript, Vite, SQLite) and of GitHub, taken from the `simple-icons` package and drawn in the ink colour. No customer or partner logos: the product has none, and showing some would be a false claim. This relaxes the first brief's ban on icons, at the user's request.
+- **No component library added.** The first brief excludes one, and the page has two buttons and a list.
 - **Address with `#`** rather than a router: no dependency, and it works on any static host with no rewrite rule.
 - **Tab icon and sharing tags are generated from `config.ts`** by the plugin in `vite.config.ts`. There is no sharing image (`og:image`): it would need a hosted picture and a final address.
 - **`author` and `repoUrl` in `config.ts` are empty.** Fill them in and they appear in the footer.

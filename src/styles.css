@@ -335,60 +335,110 @@ select[aria-invalid] {
   margin-top: 1.25rem;
 }
 
-.home-notes {
+.home-steps {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 2.5rem 3.5rem;
-  margin-top: 4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 3rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--ink);
 }
 
-.home-notes h2 {
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--ink);
-}
-
-.ruled li {
+.home-steps li {
   display: flex;
   gap: 0.75rem;
-  padding: 0.625rem 0;
-  border-bottom: 1px solid var(--rule);
+  padding: 0.75rem 0;
 }
 
-.ruled-number {
+.home-step-number {
   flex: none;
-  width: 0.875rem;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 
-.ruled p {
+.home-steps p {
   color: var(--muted);
 }
 
-.ruled strong {
+.home-steps strong {
   display: block;
   color: var(--ink);
-}
-
-.home-notes .note {
-  margin-top: 0.75rem;
 }
 
 .home-foot {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.25rem 2rem;
-  margin-top: 4rem;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--ink);
+  gap: 0.75rem 2.5rem;
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.8125rem;
 }
 
-.home-foot a {
+.stack,
+.stack ul,
+.stack li,
+.home-sign,
+.home-sign a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stack {
+  gap: 0.5rem 1.5rem;
+}
+
+.stack ul {
+  gap: 0.5rem 1.5rem;
+  color: var(--ink);
+}
+
+.stack li,
+.home-sign a {
+  gap: 0.4375rem;
+}
+
+.home-sign {
+  gap: 0.5rem 1.5rem;
+}
+
+.home-sign a {
   color: var(--ink);
   text-underline-offset: 2px;
+}
+
+.logo {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+/* The short chart of the home page: signal, accounts, meetings, plot, rate, verdict. */
+.chart[data-compact] .c-rep,
+.chart[data-compact] .c-won {
+  display: none;
+}
+
+.chart[data-compact] .chart-row {
+  grid-template-columns:
+    minmax(12rem, 1.4fr) 4.5rem 4.5rem
+    minmax(15rem, 3.2fr) 6.75rem 8.5rem;
+  grid-template-areas: 'name acc meet plot rate verdict';
+}
+
+.chart[data-compact] .chart-rows .c-name,
+.chart[data-compact] .chart-rows .c-counts > span,
+.chart[data-compact] .chart-rows .c-rate,
+.chart[data-compact] .chart-rows .c-verdict {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+
+.chart[data-compact] .chart-rows .track {
+  min-height: 3.25rem;
 }
 
 /* ---------- 1. Import ---------- */
@@ -914,6 +964,30 @@ select[aria-invalid] {
 
 /* Below this width the chart no longer fits beside the counts, so each signal is stacked. */
 @media (max-width: 74rem) {
+  .chart[data-compact] .chart-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'name    rate'
+      'verdict rate'
+      'plot    plot'
+      'counts  counts';
+  }
+
+  .chart[data-compact] .chart-head {
+    grid-template-areas: 'plot plot';
+  }
+
+  .chart[data-compact] .chart-rows .c-name,
+  .chart[data-compact] .chart-rows .c-rate {
+    padding-bottom: 0;
+  }
+
+  .chart[data-compact] .chart-rows .c-verdict,
+  .chart[data-compact] .chart-rows .c-counts > span {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
   /* Each signal becomes a small block: name and rate, verdict, plot, counts, sentence. */
   .chart-row {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -990,8 +1064,12 @@ select[aria-invalid] {
   }
 
   .import,
-  .home-notes {
+  .home-steps {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-steps li + li {
+    border-top: 1px solid var(--rule);
   }
 
   .home h1 {
@@ -999,7 +1077,7 @@ select[aria-invalid] {
   }
 
   .home-demo,
-  .home-notes,
+  .home-steps,
   .home-foot {
     margin-top: 2.75rem;
   }
